@@ -61,3 +61,8 @@ The repository notebook (`Explainable_Phishing_Detection.ipynb`) contains the fu
 pipeline. Its stored transfer outputs were refreshed to the corrected values above;
 a full re-run (Restart & Run All) regenerates every file in `research_results/`
 except the corrected-transfer files, which are produced by `rerun_transfer.py`.
+
+## Revision additions (2026-12-15)
+- `revision_2026-12-15/make_transfer_curves.py` + `results/transfer_roc_pr_curves.png` + `results/transfer_roc_pr_points_fixed42.csv` — ROC/PR curves (Figure 8) from the saved fixed-split transfer predictions.
+- `revision_2026-12-15/cluster_bootstrap_baseline.py` + `results/cluster_bootstrap_baseline.csv` — cluster-bootstrap CIs for baseline models (validates retrained predictions against saved test predictions first).
+- `revision_2026-12-15/official_benchmark/` — official PhreshPhish low-base-rate evaluation: script (validation gate reproduces ROC-AUC 0.5734 / MCC 0.3616 on the 10,000 sample), per-subset metrics for all 975 subsets, summary by prevalence. Per-URL benchmark scores are regenerable by the script and are not committed.

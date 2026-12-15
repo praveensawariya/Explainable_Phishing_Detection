@@ -1,0 +1,171 @@
+{
+  "accessed_utc": "2026-12-15T04:02:32.013499+00:00",
+  "hf_repo": "phreshphish/phreshphish",
+  "hf_sha": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "hf_last_modified": "2026-10-24T03:07:41.000Z",
+  "benign_list_n": 90262,
+  "benign_list_unique": 90262,
+  "phish_list_n": 28476,
+  "phish_list_unique": 28476,
+  "benign_phish_overlap": 0,
+  "benchmark-005": {
+    "reps": 586,
+    "phish_per_rep": [
+      45
+    ],
+    "total_phish_slots": 26370,
+    "unique_phish": 26370,
+    "all_in_phish_list": true
+  },
+  "benchmark-010": {
+    "reps": 296,
+    "phish_per_rep": [
+      90
+    ],
+    "total_phish_slots": 26640,
+    "unique_phish": 26640,
+    "all_in_phish_list": true
+  },
+  "benchmark-050": {
+    "reps": 59,
+    "phish_per_rep": [
+      453
+    ],
+    "total_phish_slots": 26727,
+    "unique_phish": 26727,
+    "all_in_phish_list": true
+  },
+  "benchmark-100": {
+    "reps": 29,
+    "phish_per_rep": [
+      911
+    ],
+    "total_phish_slots": 26419,
+    "unique_phish": 26419,
+    "all_in_phish_list": true
+  },
+  "benchmark-500": {
+    "reps": 5,
+    "phish_per_rep": [
+      4751
+    ],
+    "total_phish_slots": 23755,
+    "unique_phish": 23755,
+    "all_in_phish_list": true
+  },
+  "uci_train_n": 8898,
+  "uci_test_n": 2157,
+  "validation_fixed42_A_10k": {
+    "n": 10000,
+    "roc_auc": 0.5734199998185628,
+    "pr_auc_ap": 0.5975217721976313,
+    "mcc": 0.36164174169922575,
+    "tpr": 0.2678375411635565,
+    "fpr": 0.0209366391184573,
+    "tp": 1220,
+    "fp": 114,
+    "fn": 3335,
+    "tn": 5331,
+    "pred_agreement_with_saved": 10000,
+    "max_abs_prob_diff_vs_saved": 5.551115123125783e-17,
+    "extractor_fallbacks": 0
+  },
+  "test_shards": [
+    "data/test-000.parquet",
+    "data/test-001.parquet",
+    "data/test-002.parquet",
+    "data/test-003.parquet",
+    "data/test-004.parquet",
+    "data/test-005.parquet",
+    "data/test-006.parquet",
+    "data/test-007.parquet",
+    "data/test-008.parquet",
+    "data/test-009.parquet",
+    "data/test-010.parquet",
+    "data/test-011.parquet",
+    "data/test-012.parquet",
+    "data/test-013.parquet",
+    "data/test-014.parquet",
+    "data/test-015.parquet",
+    "data/test-016.parquet",
+    "data/test-017.parquet",
+    "data/test-018.parquet",
+    "data/test-019.parquet",
+    "data/test-020.parquet"
+  ],
+  "test_rows_scanned": 168060,
+  "projected_bytes_read": 12692472,
+  "matched_rows": 118738,
+  "matched_unique_sha": 118738,
+  "missing_benign_ids": [],
+  "missing_phish_ids": [],
+  "label_mismatches_vs_lists": 0,
+  "label_counts": {
+    "benign": 90262,
+    "phish": 28476
+  },
+  "date_range_by_label": {
+    "benign": [
+      "2025-09-08",
+      "2025-12-16"
+    ],
+    "phish": [
+      "2025-09-09",
+      "2025-11-06"
+    ]
+  },
+  "benchmark_urls_in_10k_sample": 7125,
+  "benchmark_extractor_fallbacks": 0,
+  "prob_eq_0.5_count": 0,
+  "helper_check_benchmark100_rep0": {
+    "auc_helper": 0.5368941703334125,
+    "auc_sklearn": 0.5368941703334124,
+    "ap_helper": 0.03383476478989607,
+    "ap_sklearn": 0.03383476478989606
+  },
+  "full_benchmark": {
+    "n_benign": 90262,
+    "n_phish": 28476,
+    "n_total": 118738,
+    "prevalence": 0.23982212939412825,
+    "TP": 6537,
+    "FP": 1787,
+    "FN": 21939,
+    "TN": 88475,
+    "precision": 0.7853195579048534,
+    "recall_tpr": 0.22956173619890435,
+    "fpr": 0.019797921605991448,
+    "false_alarms_per_detection": 0.2733669879149457,
+    "alerts_per_10000": 701.0392629149893,
+    "roc_auc": 0.53491937716897,
+    "pr_auc_ap": 0.3703806746669271,
+    "mcc": 0.35078776139840495
+  },
+  "arithmetic_from_10k_tpr_fpr": {
+    "0.0005": {
+      "precision": 0.006358888937293623,
+      "fa_per_detection": 156.26017703111597,
+      "alerts_per_10000": 210.60089569479854
+    },
+    "0.001": {
+      "precision": 0.012643662999873068,
+      "fa_per_detection": 78.0910039290069,
+      "alerts_per_10000": 211.83540020502394
+    },
+    "0.005": {
+      "precision": 0.06040228362804327,
+      "fa_per_detection": 15.555665447319694,
+      "alerts_per_10000": 221.71143628682793
+    },
+    "0.01": {
+      "precision": 0.11443286662005218,
+      "fa_per_detection": 7.738748137108793,
+      "alerts_per_10000": 234.05648138908293
+    },
+    "0.05": {
+      "precision": 0.40237978851573963,
+      "fa_per_detection": 1.485214288940071,
+      "alerts_per_10000": 332.8168422071226
+    }
+  }
+}
