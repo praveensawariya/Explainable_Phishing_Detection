@@ -1,6 +1,6 @@
 # Leakage-Aware Evaluation of Explainable Phishing Website Detection Models with Cross-Source Transfer Testing
 
-**Authors:** Dhrupa Mistry (corresponding author, dhrupamistry512@gmail.com) and Praveen Sawariya
+**Authors:** Dhrupa Mistry and Praveen Sawariya
 
 Code and results for a leakage-aware evaluation of lightweight, explainable
 phishing website detection models. Tree ensembles and linear baselines are
