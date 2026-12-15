@@ -8,7 +8,7 @@ Environment: `../venv_benchmark` (Python 3.12, scikit-learn 1.6.1,
 pandas 3.1.0, numpy 2.5.4, pyarrow 26.0.1, ucimlrepo 0.0.7).
 
 ## Validation gate (before benchmark scoring)
-Scoring the saved 10,000-URL sample reproduced the manuscript numbers
+Scoring the saved 10,000-URL sample reproduced the reference numbers
 exactly: ROC-AUC 0.5734, MCC 0.3616, TPR 0.2678, FPR 0.0209
 (TP 1220, FP 114, FN 3335, TN 5331); predicted labels agree 10,000/10,000
 with `phreshphish_predictions_fixed42_A.csv`, max |Δprob| 5.6e-17.
@@ -25,8 +25,8 @@ range requests with column projection (sha256, url, label, date):
 All 118,738 benchmark ids matched exactly once (0 missing benign,
 0 missing phish, 0 label mismatches vs the lists, no duplicate sha256).
 Benchmark dates: benign 2025-09-08–2025-12-16, phish 2025-09-09–2025-11-06 —
-same era as the manuscript's 10,000-URL sample (7,125 of its URLs are in the
-benchmark). No version mismatch with the manuscript sample era; the
+same era as the 10,000-URL sample (7,125 of its URLs are in the
+benchmark). No version mismatch with the sample era; the
 benchmark lists themselves postdate the sample.
 
 The benchmark pools are filtered subsets of the test split, asymmetrically:

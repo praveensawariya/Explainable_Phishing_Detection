@@ -2,7 +2,7 @@
 # set BASE below to this repository's research_results/ folder. Requires
 # scikit-learn 1.6.1 (later versions do not reproduce the original
 # inverted-coding numbers exactly) and the ucimlrepo package.
-"""Corrected transfer re-run for the phishing paper (peer review M1).
+"""Cross-source transfer re-run under the documented UCI feature coding.
 
 Protocol (identical to the notebook, cells 12/50/52/70):
 - UCI 327 via ucimlrepo; y = 1 iff raw label == -1; groups = hash_pandas_object.
@@ -10,7 +10,7 @@ Protocol (identical to the notebook, cells 12/50/52/70):
 - 8-feature ET: Pipeline(SimpleImputer(median),
   ExtraTrees(n_estimators=250, max_features='sqrt', class_weight='balanced',
              random_state=seed)).
-- PhreshPhish test sample: revision/phreshphish_test_sample_urls.csv (saved sample).
+- PhreshPhish test sample: extended_results/phreshphish_test_sample_urls.csv (saved sample).
 
 Extractors:
 - ORIG: verbatim reconstruction of notebook cell 50 (1 = condition present).
@@ -136,7 +136,7 @@ def main():
     audit = pd.read_csv(f"{BASE}/duplicate_feature_audit.csv")
     assert (audit["group"].to_numpy() == groups.to_numpy()).all()
 
-    pp = pd.read_csv(f"{BASE}/revision/phreshphish_test_sample_urls.csv")
+    pp = pd.read_csv(f"{BASE}/extended_results/phreshphish_test_sample_urls.csv")
     y_ext = pp["label"].astype(int).to_numpy()
     assert len(pp) == 10000
 

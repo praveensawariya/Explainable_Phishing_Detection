@@ -236,7 +236,7 @@ def main():
     info["date_range_by_label"] = {
         lab: [str(g["date"].min().date()), str(g["date"].max().date())]
         for lab, g in bench.groupby("label")}
-    # overlap with manuscript 10k sample (exact URL string)
+    # overlap with the 10k sample (exact URL string)
     info["benchmark_urls_in_10k_sample"] = int(bench["url"].isin(set(saved["url"])).sum())
     print("matched", len(bench), "unique", bench["sha256"].nunique(),
           "missing benign", len(info["missing_benign_ids"]),
