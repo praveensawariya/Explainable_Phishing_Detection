@@ -1,4 +1,4 @@
-"""Cluster-bootstrap CIs for BASELINE models (reviewer request), same protocol as
+"""Cluster-bootstrap CIs for BASELINE models, same protocol as
 notebook cell 64 for tuned models: 1,000 replicates resampling whole feature-vector
 groups from held-out test set, rng seed 42. Validates retrained baseline predictions
 against saved test_predictions.csv and Table 3 before bootstrapping."""
@@ -15,7 +15,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import f1_score, roc_auc_score, accuracy_score, matthews_corrcoef
 
 BASE="research_results"
-OUT="reviewer_revision/results"
+OUT="additional_analyses/results"
 ds=fetch_ucirepo(id=327)
 X=ds.data.features.copy(); y_raw=pd.to_numeric(ds.data.targets.iloc[:,0],errors="coerce")
 X=X.apply(pd.to_numeric,errors="coerce").dropna(axis=1,how="all")
