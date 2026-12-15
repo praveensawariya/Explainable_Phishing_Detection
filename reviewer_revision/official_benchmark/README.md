@@ -2,7 +2,7 @@
 
 Model: UCI→PhreshPhish eight-feature transfer model, fixed split seed 42,
 primary docs-faithful coding A — identical protocol/extractor to
-`workspace/phishing_rerun/rerun_transfer.py` (ExtraTrees 250 trees,
+`corrected_transfer/rerun_transfer.py` (ExtraTrees 250 trees,
 max_features='sqrt', class_weight='balanced', median imputer; threshold 0.5).
 Environment: `../venv_benchmark` (Python 3.12, scikit-learn 1.6.1,
 pandas 3.1.0, numpy 2.5.4, pyarrow 26.0.1, ucimlrepo 0.0.7).
