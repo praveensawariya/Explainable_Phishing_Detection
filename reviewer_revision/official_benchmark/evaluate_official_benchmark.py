@@ -1,7 +1,7 @@
 """Evaluate UCI->PhreshPhish 8-feature transfer model (seed 42, coding A)
 on the official PhreshPhish low-base-rate benchmark subsets.
 
-Protocol identical to workspace/phishing_rerun/rerun_transfer.py:
+Protocol identical to corrected_transfer/rerun_transfer.py:
 - UCI 327 via ucimlrepo; y=1 iff raw label==-1; groups=hash_pandas_object.
 - StratifiedGroupKFold(5, shuffle, random_state=42), fold 0 = test;
   train on the other folds.
@@ -10,7 +10,7 @@ Protocol identical to workspace/phishing_rerun/rerun_transfer.py:
 - PhreshPhish URLs coded with extract(url, 'A') (docs-faithful).
 
 Validation gate: scoring the saved 10,000-URL sample
-(phishing_rerun/results/phreshphish_predictions_fixed42_A.csv) must
+(corrected_transfer/phreshphish_predictions_fixed42_A.csv) must
 reproduce ROC-AUC 0.5734 / MCC 0.3616 before benchmark scoring.
 
 Benchmark data: HF phreshphish/phreshphish, benchmark/benign.txt shared by
@@ -42,7 +42,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import (roc_auc_score, average_precision_score,
                              matthews_corrcoef, confusion_matrix)
 
-sys.path.insert(0, "/home/hatch/workspace/phishing_rerun")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "corrected_transfer"))
 from rerun_transfer import extract, URL8  # noqa: E402  (exact extractor)
 
 OUT = Path(__file__).resolve().parent
@@ -50,7 +50,7 @@ HF = "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/main"
 RATES = [("benchmark-005", 0.0005), ("benchmark-010", 0.001),
          ("benchmark-050", 0.005), ("benchmark-100", 0.01),
          ("benchmark-500", 0.05)]
-SAVED_PRED = "/home/hatch/workspace/phishing_rerun/results/phreshphish_predictions_fixed42_A.csv"
+SAVED_PRED = str(Path(__file__).resolve().parents[2] / "corrected_transfer" / "phreshphish_predictions_fixed42_A.csv")
 
 
 class RangeFile(io.RawIOBase):

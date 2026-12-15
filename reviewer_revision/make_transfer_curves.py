@@ -2,7 +2,7 @@ import pandas as pd, numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-p=pd.read_csv("workspace/phishing_rerun/results/phreshphish_predictions_fixed42_A.csv")
+p=pd.read_csv("corrected_transfer/phreshphish_predictions_fixed42_A.csv")
 y=p.actual.values; s=p.phishing_probability.values
 P=(y==1).sum(); N=(y==0).sum(); prev=P/(P+N)
 rows=[]
@@ -39,5 +39,5 @@ ax.set_xlabel("Recall"); ax.set_ylabel("Precision")
 ax.set_title("(b) Precision–recall curve",fontsize=10); ax.set_xlim(0,1); ax.set_ylim(0,1.02)
 ax.grid(alpha=0.25); ax.legend(fontsize=7.5,loc="lower left")
 fig.tight_layout()
-fig.savefig("workspace/phishing_revision_2026-12-15/results/transfer_roc_pr_curves.png",dpi=300)
+fig.savefig("reviewer_revision/results/transfer_roc_pr_curves.png",dpi=300)
 print("saved; op",op_fpr,op_tpr,op_prec,"prev",prev)
